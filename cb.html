@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hermes Calendar · 授权回调</title>
+<style>
+ body{font:16px/1.6 -apple-system,system-ui,"PingFang SC",sans-serif;margin:0;padding:24px;background:#101014;color:#e8e8ea}
+ h1{font-size:18px;margin:0 0 4px}
+ p{color:#a9a9b3;margin:6px 0}
+ .box{background:#1b1b21;border:1px solid #2c2c34;border-radius:12px;padding:16px;margin:16px 0;word-break:break-all}
+ code{font:15px/1.5 ui-monospace,Menlo,monospace;color:#7ee787}
+ textarea{width:100%;box-sizing:border-box;height:120px;background:#0d0d10;color:#7ee787;border:1px solid #2c2c34;border-radius:10px;padding:10px;font:13px/1.5 ui-monospace,Menlo,monospace}
+ button{margin-top:10px;padding:12px 20px;font-size:16px;border:0;border-radius:10px;background:#3b6cf5;color:#fff}
+ .ok{color:#7ee787}.err{color:#ff7b72}
+</style>
+<h1>Hermes Calendar 授权回调</h1>
+<p id="msg">正在读取参数…</p>
+<div class="box" id="codebox" hidden>授权码：<br><code id="code"></code></div>
+<p id="hint" hidden>复制下面整段发回给 Hermes（两种都行，代码或完整链接）：</p>
+<textarea id="out" hidden readonly></textarea>
+<button id="copy" hidden>一键复制</button>
+<script>
+ const q = new URLSearchParams(location.search);
+ const code = q.get("code") || "";
+ const err  = q.get("error") || "";
+ const msg = document.getElementById("msg");
+ if (code) {
+   msg.className = "ok";
+   msg.textContent = "拿到了授权码，请复制下面的内容发回 Hermes。";
+   document.getElementById("codebox").hidden = false;
+   document.getElementById("code").textContent = code;
+   document.getElementById("hint").hidden = false;
+   document.getElementById("out").hidden = false;
+   document.getElementById("out").value = location.href;
+   const b = document.getElementById("copy");
+   b.hidden = false;
+   b.onclick = () => { const t = document.getElementById("out"); t.select(); document.execCommand("copy"); b.textContent = "已复制"; };
+ } else if (err) {
+   msg.className = "err";
+   msg.textContent = "授权没成功：" + err + "（把这个发回给 Hermes）";
+ } else {
+   msg.textContent = "这个页面没有收到 code 参数，链接可能不完整。";
+ }
+</script>
+</html>
